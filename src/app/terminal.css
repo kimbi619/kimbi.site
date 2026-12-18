@@ -1,0 +1,445 @@
+/* ================================================================== */
+/*  Terminal                                                           */
+/* ================================================================== */
+.terminal {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #121418;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 0 0 0.5px #000,
+    0 40px 90px -30px rgba(0, 0, 0, 0.85),
+    0 0 140px -50px rgba(101, 169, 255, 0.35);
+  font-family: var(--term);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #d4d8de;
+  cursor: var(--mac-arrow);
+}
+
+/* macOS cursor everywhere inside the window... */
+.terminal * {
+  cursor: inherit;
+}
+
+/* ...with an I-beam over the text area, like Terminal.app. */
+.t-body {
+  cursor: var(--mac-ibeam);
+  height: 500px;
+}
+
+.t-body a,
+.t-body button {
+  cursor: var(--mac-arrow);
+}
+
+.terminal ::selection {
+  background: rgba(101, 169, 255, 0.35);
+}
+
+/* Title bar */
+.t-titlebar {
+  position: relative;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(#2c2d31, #26272a);
+  border-bottom: 1px solid #0b0b0c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  user-select: none;
+}
+
+.t-lights {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.t-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.t-close {
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px #e0443e;
+}
+
+.t-min {
+  background: #febc2e;
+  box-shadow: inset 0 0 0 0.5px #dea123;
+}
+
+.t-max {
+  background: #28c840;
+  box-shadow: inset 0 0 0 0.5px #1aab29;
+}
+
+.t-light svg {
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  stroke: rgba(0, 0, 0, 0.6);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.t-max svg {
+  fill: rgba(0, 0, 0, 0.6);
+  stroke: none;
+}
+
+/* Like macOS: glyphs appear when hovering the group. */
+.t-lights:hover svg {
+  opacity: 1;
+}
+
+.t-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 13.5px -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--body);
+  color: #9b9ea4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 180px);
+}
+
+.t-title svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: #6f8fbf;
+}
+
+/* Command bar */
+.t-toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  background: #1a1c20;
+  border-bottom: 1px solid #0b0b0c;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.t-toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.t-chip {
+  flex-shrink: 0;
+  font-family: var(--term);
+  font-size: 13px;
+  padding: 5px 11px;
+  border: 1px solid #32353c;
+  border-radius: 6px;
+  background: #222429;
+  color: #c4c9d1;
+  white-space: nowrap;
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    background 0.15s;
+}
+
+.t-chip:hover:not(:disabled) {
+  border-color: #3d5f8c;
+  background: #1c2533;
+  color: #fff;
+}
+
+.t-chip:disabled {
+  opacity: 0.45;
+}
+
+.t-chip .t-sym {
+  color: var(--ok);
+}
+
+/* Screen */
+.t-body {
+  height: 470px;
+  overflow-y: auto;
+  padding: 14px 18px 18px;
+  background:
+    radial-gradient(ellipse at top, rgba(101, 169, 255, 0.04), transparent 60%),
+    #121418;
+  scrollbar-width: thin;
+  scrollbar-color: #343842 transparent;
+}
+
+.t-entry {
+  animation: t-fade 0.25s ease-out both;
+}
+
+.t-out {
+  margin: 3px 0 14px;
+}
+
+@keyframes t-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.t-prompt {
+  white-space: nowrap;
+}
+
+.t-user {
+  color: var(--ok);
+}
+
+.t-path {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.t-sym {
+  color: #c4c9d1;
+}
+
+.t-cmd {
+  color: #f4f6f8;
+}
+
+.t-line {
+  display: flex;
+  align-items: baseline;
+}
+
+.t-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: #f4f6f8;
+  caret-color: var(--ok);
+}
+
+.t-dim {
+  color: #7a828f;
+}
+
+.t-accent {
+  color: var(--accent);
+}
+
+.t-err {
+  color: var(--err);
+}
+
+.t-ok {
+  color: var(--ok);
+}
+
+.t-dir {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.t-gap {
+  margin-top: 8px;
+}
+
+.t-gap-b {
+  margin-bottom: 14px;
+}
+
+.t-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: underline dotted rgba(255, 255, 255, 0.28);
+  text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+
+.t-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Column layouts (help, ls -l, contact, history) */
+.t-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 2.5ch;
+}
+
+.t-long {
+  grid-template-columns: repeat(3, max-content) 1fr;
+}
+
+.t-grid > .t-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.t-grid > :not(.t-row) {
+  grid-column: 1 / -1;
+}
+
+.t-ls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 3ch;
+}
+
+/* Staggered line-by-line output */
+.t-in {
+  animation: t-in 0.3s ease-out both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes t-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+.t-stage {
+  white-space: nowrap;
+}
+
+.t-stage-ongoing {
+  color: var(--ok);
+}
+
+.t-stage-building {
+  color: var(--warn);
+}
+
+.t-stage-todo {
+  color: #8b929c;
+}
+
+/* README / about */
+.t-readme p {
+  max-width: 72ch;
+  margin: 6px 0;
+  color: #c3c8d0;
+}
+
+.t-h {
+  color: #fff;
+  font-weight: 700;
+}
+
+.t-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 1.5ch;
+  color: #9fc4f2;
+}
+
+/* skills */
+.t-skill-group + .t-skill-group {
+  margin-top: 10px;
+}
+
+.t-skill {
+  display: grid;
+  grid-template-columns: 15ch minmax(0, 30ch) 5ch;
+  align-items: center;
+  column-gap: 1.5ch;
+}
+
+.t-bar {
+  position: relative;
+  display: block;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, #262b33 0 7px, transparent 7px 9px);
+}
+
+.t-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 9px);
+  filter: drop-shadow(0 0 5px rgba(101, 169, 255, 0.55));
+  animation: t-bar 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(120ms + var(--i, 0) * 60ms);
+}
+
+@keyframes t-bar {
+  from {
+    width: 0;
+  }
+}
+
+/* neofetch */
+.t-neofetch {
+  display: flex;
+  gap: 4ch;
+  align-items: flex-start;
+}
+
+.t-ascii {
+  margin: 0;
+  font: inherit;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.t-swatches {
+  display: flex;
+  margin-top: 10px;
+}
+
+.t-swatches span {
+  width: 24px;
+  height: 13px;
+}
+
+@media (max-width: 760px) {
+  .terminal {
+    font-size: 12.5px;
+    margin-inline: -6px;
+  }
+
+  .t-title {
+    font-size: 12px;
+    max-width: calc(100% - 110px);
+  }
+
+  .t-body {
+    height: 420px;
+    padding: 12px 12px 16px;
+  }
+
+  .t-long {
+    grid-template-columns: max-content 1fr;
+  }
+
+  .t-perm,
+  .t-owner {
+    display: none;
+  }
+
+  .t-skill {
+    grid-template-columns: 12ch 1fr 4ch;
+    column-gap: 1ch;
+  }
+
+  .t-neofetch {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
