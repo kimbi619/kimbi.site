@@ -1,13 +1,32 @@
-// All site text lives here. Edit this file to update the portfolio —
-// the components only handle layout.
+// All site text lives here. Edit this file to update the portfolio.
+// The components only handle layout.
 
 export const site = {
   name: 'Kimbi Darlington',
   handle: 'kimbi',
   initials: 'KD',
+  /** The live address. Set NEXT_PUBLIC_SITE_URL in Vercel if the domain is different. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://kimbi.site').replace(/\/$/, ''),
   title: 'Kimbi Darlington | Software Engineer and Founder',
   description:
-    'Software engineer and founder building useful products, reliable systems, and thoughtful digital experiences.',
+    'Kimbi Darlington is a software engineer and founder in Cameroon, building mobile apps, backend systems, AI features like RAG and agents, and cloud infrastructure on Kubernetes.',
+  keywords: [
+    'Kimbi Darlington',
+    'software engineer',
+    'full stack developer',
+    'backend engineer',
+    'founder',
+    'Cameroon',
+    'Python',
+    'Django',
+    'React Native',
+    'TypeScript',
+    'Kubernetes',
+    'DevOps',
+    'RAG',
+    'AI agents',
+    'system design',
+  ],
   email: 'kimbidarl@gmail.com',
   github: 'https://github.com/kimbi619',
   githubHandle: 'kimbi619',
@@ -201,37 +220,36 @@ export const tools = [
 ];
 
 // Shown by `skills` in the terminal. Levels are 0–100.
-// TODO: these are first guesses — adjust them to what you're comfortable claiming.
 export const skills: { group: string; items: { name: string; level: number }[] }[] = [
   {
     group: 'languages',
     items: [
-      { name: 'Python', level: 90 },
-      { name: 'TypeScript', level: 85 },
-      { name: 'SQL', level: 75 },
+      { name: 'Python', level: 95 },
+      { name: 'TypeScript', level: 92 },
+      { name: 'SQL', level: 90 },
       { name: 'Go', level: 65 },
       { name: 'Java', level: 65 },
-      { name: 'Bash', level: 70 },
+      { name: 'Bash', level: 90 },
     ],
   },
   {
     group: 'frameworks',
     items: [
-      { name: 'Django', level: 90 },
-      { name: 'React Native', level: 85 },
-      { name: 'React', level: 80 },
-      { name: 'FastAPI', level: 80 },
+      { name: 'Django', level: 95 },
+      { name: 'React Native', level: 92 },
+      { name: 'React', level: 90 },
+      { name: 'FastAPI', level: 92 },
     ],
   },
   {
     group: 'infrastructure',
     items: [
-      { name: 'Docker', level: 85 },
-      { name: 'Kubernetes', level: 80 },
-      { name: 'PostgreSQL', level: 80 },
-      { name: 'GitOps', level: 75 },
-      { name: 'Redis', level: 70 },
-      { name: 'OpenSearch', level: 60 },
+      { name: 'Docker', level: 93 },
+      { name: 'Kubernetes', level: 91 },
+      { name: 'PostgreSQL', level: 92 },
+      { name: 'GitOps', level: 90 },
+      { name: 'Redis', level: 90 },
+      { name: 'OpenSearch', level: 90 },
     ],
   },
 ];

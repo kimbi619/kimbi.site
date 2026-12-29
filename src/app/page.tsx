@@ -2,6 +2,7 @@ import { about, aboutCard, capabilities, hero, site, tickerItems, tools } from '
 import { ArrowDownRight, ArrowUp, ArrowUpRight } from '@/components/Icons';
 import Clock from '@/components/Clock';
 import CopyEmail from '@/components/CopyEmail';
+import StructuredData from '@/components/StructuredData';
 import SystemDesign from '@/components/SystemDesign';
 import Terminal from '@/components/Terminal';
 import Work from '@/components/Work';
@@ -43,6 +44,7 @@ export default function Home() {
 
   return (
     <>
+      <StructuredData />
       <header className="nav-wrap">
         <div className="nav shell">
           <Brand />
